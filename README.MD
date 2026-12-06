@@ -12,7 +12,7 @@ inspired by https://github.com/cookpete/git-checkout-interactive/tree/master, a 
 
 ## Release/Publish to crates.io
 
-    cargo bump --git-tag && sleep 1 && git add . && git commit --amend && git push --all
+    cargo bump --git-tag && cargo check && git add . && git commit --amend && git push --all
 
 ## All checks
 

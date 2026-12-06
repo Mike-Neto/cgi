@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "git-checkout-interactive"
-version = "1.0.9"
+version = "1.0.10"
 dependencies = [
  "dialoguer",
  "git2",
