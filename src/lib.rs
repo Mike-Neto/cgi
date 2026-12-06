@@ -77,13 +77,12 @@ where
             })?;
 
     let branch = repo.find_branch(branch_name, BranchType::Local)?;
-    if let Some(name) = branch.get().name() {
-        let target = branch.get().peel_to_commit()?;
-        repo.checkout_tree(target.as_object(), None)?;
-        repo.set_head(name)?;
-        // TODO this works but makes it so when I push it counts all elements
-        // I'm unsure why and how to fix it
-    }
+    let name = branch.get().name()?;
+    let target = branch.get().peel_to_commit()?;
+    repo.checkout_tree(target.as_object(), None)?;
+    repo.set_head(name)?;
+    // TODO this works but makes it so when I push it counts all elements
+    // I'm unsure why and how to fix it
     Ok(())
 }
 
@@ -283,7 +282,7 @@ mod tests {
         .expect("checkout selected branch");
 
         let head = test_repo.repo.head().expect("read head");
-        assert_eq!(head.shorthand(), Some("older"));
+        assert_eq!(head.shorthand().expect("read shorthand"), "older");
     }
 
     fn repo_with_three_branches() -> TestRepo {
